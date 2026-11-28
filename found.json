@@ -1,6 +1,21 @@
 {
  "found": [
   {
+   "key": "kleinanzeigen:3585075801",
+   "source": "kleinanzeigen",
+   "title": "Gigabyte RX 9070 XT Gaming OC 16GB – Top Zustand – 750 € VB",
+   "price": 750.0,
+   "price_negotiable": true,
+   "url": "https://www.kleinanzeigen.de/s-anzeige/gigabyte-rx-9070-xt-gaming-oc-16gb-top-zustand-750-vb/3585075801-225-9445",
+   "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/7c/7c3db1da-e343-41d8-bcf1-275b3772cace?rule=$_59.AUTO",
+   "location": "21073 Harburg",
+   "watch": "RX 9070 XT",
+   "score": 100,
+   "reasons": "KI ✓ Die gesuchte Grafikkarte wird direkt und voll funktionsfähig zum Verkauf angeboten.; TOP Zufriedenheit, Sehr zuverlässig, Freundlich; privat; Direkt kaufen/Sicher bezahlen; Preis 83% vom Ref.-Preis",
+   "kind": "bargain",
+   "found_at": "2026-11-28T19:31:03+00:00"
+  },
+  {
    "key": "kleinanzeigen:3584959645",
    "source": "kleinanzeigen",
    "title": "Sapphire Nitro+ Radeon RX 7900 XTX mit 24 GB VRAM",
