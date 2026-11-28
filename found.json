@@ -1,6 +1,21 @@
 {
  "found": [
   {
+   "key": "kleinanzeigen:3585143688",
+   "source": "kleinanzeigen",
+   "title": "Gigabyte AORUS GeForce RTX 5070 Ti Master Gaming Grafikkarte",
+   "price": 500.0,
+   "price_negotiable": false,
+   "url": "https://www.kleinanzeigen.de/s-anzeige/gigabyte-aorus-geforce-rtx-5070-ti-master-gaming-grafikkarte/3585143688-225-201",
+   "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/2c/2c81ae96-739a-4695-ae5d-adbe23716d55?rule=$_59.AUTO",
+   "location": "17406 Usedom",
+   "watch": "RTX 5070 Ti",
+   "score": 32,
+   "reasons": "KI ✓ Die Grafikkarte passt genau zum Suchauftrag und wird zum Kauf angeboten.; 🚩 PayPal Freunde; aktiv seit 20.02.2016; TOP Zufriedenheit, Sehr freundlich, Sehr zuverlässig; privat; 2 Anzeigen online; Versand möglich; ⚠ Preis nur 43% vom Ref.-Preis",
+   "kind": "suspicious",
+   "found_at": "2026-11-28T20:46:09+00:00"
+  },
+  {
    "key": "kleinanzeigen:3585075801",
    "source": "kleinanzeigen",
    "title": "Gigabyte RX 9070 XT Gaming OC 16GB – Top Zustand – 750 € VB",
