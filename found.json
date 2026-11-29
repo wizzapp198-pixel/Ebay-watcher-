@@ -1,6 +1,21 @@
 {
  "found": [
   {
+   "key": "kleinanzeigen:3585320133",
+   "source": "kleinanzeigen",
+   "title": "Rx 9070xt Saphire Nitro+",
+   "price": 550.0,
+   "price_negotiable": true,
+   "url": "https://www.kleinanzeigen.de/s-anzeige/rx-9070xt-saphire-nitro-/3585320133-225-5203",
+   "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/4d/4db0f033-558c-44c5-84f0-07245e10c6a8?rule=$_59.AUTO",
+   "location": "67574 Osthofen",
+   "watch": "RX 9070 XT",
+   "score": 30,
+   "reasons": "KI ✓ Die gesuchte Grafikkarte wird direkt und funktionstüchtig zum Verkauf angeboten.; Account neu (seit 26.11.2026); privat; Preis 61% vom Ref.-Preis (auffällig)",
+   "kind": "suspicious",
+   "found_at": "2026-11-29T08:45:50+00:00"
+  },
+  {
    "key": "kleinanzeigen:3585306398",
    "source": "kleinanzeigen",
    "title": "Gigabyte GeForce RTX 5070 Ti 16GB Windforce SSF Grafikkarte",
