@@ -1,6 +1,21 @@
 {
  "found": [
   {
+   "key": "kleinanzeigen:3585923646",
+   "source": "kleinanzeigen",
+   "title": "PowerColor AMD Radeon RX 9070 XT Hellhound OC 16GB Grafikkarte",
+   "price": 450.0,
+   "price_negotiable": false,
+   "url": "https://www.kleinanzeigen.de/s-anzeige/powercolor-amd-radeon-rx-9070-xt-hellhound-oc-16gb-grafikkarte/3585923646-225-6424",
+   "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/b4/b4407b4d-6abd-47fc-a092-bf56b1657726?rule=$_59.AUTO",
+   "location": "80634 Neuhausen",
+   "watch": "RX 9070 XT",
+   "score": 87,
+   "reasons": "KI ✓ Es ist die gesuchte Grafikkarte in einem Verkaufsangebot.; aktiv seit 03.07.2011; TOP Zufriedenheit, Freundlich, Zuverlässig; privat; Versand möglich; Preis 50% vom Ref.-Preis (auffällig)",
+   "kind": "bargain",
+   "found_at": "2026-11-29T14:45:49+00:00"
+  },
+  {
    "key": "kleinanzeigen:3585839285",
    "source": "kleinanzeigen",
    "title": "Asus  -  GeForce RTX 4080 - SUPER Noctua OC Edition",
