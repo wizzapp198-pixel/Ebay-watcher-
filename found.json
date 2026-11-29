@@ -1,6 +1,21 @@
 {
  "found": [
   {
+   "key": "kleinanzeigen:3585565257",
+   "source": "kleinanzeigen",
+   "title": "ASRock RX 9070 XT Steel Legend 16 GB Weiß",
+   "price": 450.0,
+   "price_negotiable": false,
+   "url": "https://www.kleinanzeigen.de/s-anzeige/asrock-rx-9070-xt-steel-legend-16-gb-weiss/3585565257-225-23996",
+   "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/69/698a3c55-f606-486d-91f5-971be5e695f4?rule=$_59.AUTO",
+   "location": "18574 Zudar",
+   "watch": "RX 9070 XT",
+   "score": 57,
+   "reasons": "KI ✓ Es handelt sich um die gesuchte Grafikkarte.; 🚩 PayPal Freunde, Krypto; aktiv seit 08.08.2012; TOP Zufriedenheit, Freundlich, Besonders zuverlässig; privat; Versand möglich; Preis 50% vom Ref.-Preis (auffällig)",
+   "kind": "suspicious",
+   "found_at": "2026-11-29T11:30:57+00:00"
+  },
+  {
    "key": "kleinanzeigen:3585511246",
    "source": "kleinanzeigen",
    "title": "ZOTAC GAMING GeForce RTX 5070 Ti SOLID SFF 16GB – Top Zustand",
