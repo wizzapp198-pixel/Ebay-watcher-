@@ -1,6 +1,21 @@
 {
  "found": [
   {
+   "key": "kleinanzeigen:3585511246",
+   "source": "kleinanzeigen",
+   "title": "ZOTAC GAMING GeForce RTX 5070 Ti SOLID SFF 16GB – Top Zustand",
+   "price": 610.0,
+   "price_negotiable": false,
+   "url": "https://www.kleinanzeigen.de/s-anzeige/zotac-gaming-geforce-rtx-5070-ti-solid-sff-16gb-top-zustand/3585511246-225-22088",
+   "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/cc/cc24fe43-5d33-4e9c-8a66-9a5d0390e3e0?rule=$_59.AUTO",
+   "location": "06502 Neinstedt",
+   "watch": "RTX 5070 Ti",
+   "score": 32,
+   "reasons": "KI ✓ Die Grafikkarte entspricht genau dem gesuchten Modell und wird aktiv verkauft.; Account neu (seit 29.11.2026); privat; Versand möglich; Preis 53% vom Ref.-Preis (auffällig)",
+   "kind": "suspicious",
+   "found_at": "2026-11-29T11:01:30+00:00"
+  },
+  {
    "key": "kleinanzeigen:3585424134",
    "source": "kleinanzeigen",
    "title": "Amd Radeon RX 9070 XT Sapphire Nitro+",
