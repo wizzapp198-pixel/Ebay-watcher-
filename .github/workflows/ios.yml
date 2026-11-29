@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 50
 
       - name: XcodeGen installieren
         run: brew install xcodegen
@@ -54,7 +56,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete ios-latest -y --cleanup-tag || true
-          gh release create ios-latest ios/Watcher.ipa --target "$GITHUB_SHA" \
-            --title "Watcher iOS-App (neuester Build)" \
-            --notes "Unsignierte IPA zum Sideloaden (AltStore, SideStore, Sideloadly …). Build: $GITHUB_SHA"
+          NOTES="Unsignierte IPA zum Sideloaden (AltStore, SideStore, Sideloadly …). Build: $GITHUB_SHA vom $(date -u '+%d.%m.%Y %H:%M') UTC"
+          if gh release view ios-latest >/dev/null 2>&1; then
+            # vorhandenes Release behalten und nur die Datei ersetzen (nie vorher löschen)
+            gh release upload ios-latest ios/Watcher.ipa --clobber
+            gh release edit ios-latest --notes "$NOTES"
+          else
+            # Tag auf den letzten Stand von ios/ setzen (GitHub verbietet Tags auf Commits mit Workflow-Änderungen)
+            TARGET=$(git rev-list -1 HEAD -- ios)
+            gh release create ios-latest ios/Watcher.ipa --target "$TARGET" \
+              --title "Watcher iOS-App (neuester Build)" --notes "$NOTES"
+          fi
