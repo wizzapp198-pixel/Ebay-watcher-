@@ -1,6 +1,21 @@
 {
  "found": [
   {
+   "key": "kleinanzeigen:3586225602",
+   "source": "kleinanzeigen",
+   "title": "ASUS TUF Gaming Radeon RX 9070 XT OC – 16 GB GDDR6 inkl. Rechnung",
+   "price": 430.0,
+   "price_negotiable": false,
+   "url": "https://www.kleinanzeigen.de/s-anzeige/asus-tuf-gaming-radeon-rx-9070-xt-oc-16-gb-gddr6-inkl-rechnung/3586225602-225-22088",
+   "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/51/5103b4e8-17f2-4740-af58-f1530a437819?rule=$_59.AUTO",
+   "location": "06502 Neinstedt",
+   "watch": "RX 9070 XT",
+   "score": 0,
+   "reasons": "KI ✓ Gesuchte Grafikkarte wird direkt zum Verkauf angeboten.; 🚩 Krypto; Account neu (seit 29.11.2026); privat; Versand möglich; ⚠ Preis nur 48% vom Ref.-Preis",
+   "kind": "suspicious",
+   "found_at": "2026-11-29T18:30:59+00:00"
+  },
+  {
    "key": "kleinanzeigen:3586215099",
    "source": "kleinanzeigen",
    "title": "PowerColor Radeon RX 9070 XT Red Devil Limited Edition – 16 GB",
