@@ -1,6 +1,36 @@
 {
  "found": [
   {
+   "key": "kleinanzeigen:3586164189",
+   "source": "kleinanzeigen",
+   "title": "SAPPHIRE NITRO+ Radeon RX 7900 XTX Vapor-X – 24 GB GDDR6",
+   "price": 560.0,
+   "price_negotiable": false,
+   "url": "https://www.kleinanzeigen.de/s-anzeige/sapphire-nitro-radeon-rx-7900-xtx-vapor-x-24-gb-gddr6/3586164189-225-22088",
+   "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/af/af5cd14b-21c9-410f-8651-18b09451c2d2?rule=$_59.AUTO",
+   "location": "06502 Neinstedt",
+   "watch": "RX 7900 XTX",
+   "score": 42,
+   "reasons": "KI ✓ Es handelt sich um eine angebotene RX 7900 XTX.; 🚩 Krypto; privat; Versand möglich; Preis 70% vom Ref.-Preis",
+   "kind": "suspicious",
+   "found_at": "2026-11-29T17:31:25+00:00"
+  },
+  {
+   "key": "kleinanzeigen:3586150743",
+   "source": "kleinanzeigen",
+   "title": "PowerColor Radeon RX 9070 XT Hellhound OC 16GB – Neuwertig",
+   "price": 800.0,
+   "price_negotiable": true,
+   "url": "https://www.kleinanzeigen.de/s-anzeige/powercolor-radeon-rx-9070-xt-hellhound-oc-16gb-neuwertig/3586150743-225-1530",
+   "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/c7/c7a2b004-379f-476c-a205-2ffcb6188ad9?rule=$_59.AUTO",
+   "location": "57489 Drolshagen",
+   "watch": "RX 9070 XT",
+   "score": 75,
+   "reasons": "KI ✓ Die gesuchte Grafikkarte wird zum Verkauf angeboten.; aktiv seit 17.03.2020; NA JA Zufriedenheit; privat; Versand möglich; Preis 89% vom Ref.-Preis; Hinweis: nur Vorkasse",
+   "kind": "bargain",
+   "found_at": "2026-11-29T17:31:01+00:00"
+  },
+  {
    "key": "kleinanzeigen:3586114277",
    "source": "kleinanzeigen",
    "title": "Gigabyte GeForce RTX 5070 Ti 16GB Windforce SSF Grafikkarte",
