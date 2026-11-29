@@ -1,6 +1,21 @@
 {
  "found": [
   {
+   "key": "kleinanzeigen:3586185689",
+   "source": "kleinanzeigen",
+   "title": "Gigabyte GeForce RTX 5070 Ti 16GB Windforce SSF Grafikkarte",
+   "price": 450.0,
+   "price_negotiable": false,
+   "url": "https://www.kleinanzeigen.de/s-anzeige/gigabyte-geforce-rtx-5070-ti-16gb-windforce-ssf-grafikkarte/3586185689-225-640",
+   "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/15/15115106-0972-4d6b-b9b4-8f57dc0fe482?rule=$_59.AUTO",
+   "location": "25938 Wyk",
+   "watch": "RTX 5070 Ti",
+   "score": 27,
+   "reasons": "KI ✓ Es wird die gesuchte Grafikkarte zum Verkauf angeboten.; 🚩 PayPal Freunde; aktiv seit 15.10.2018; TOP Zufriedenheit, Zuverlässig; privat; Versand möglich; ⚠ Preis nur 39% vom Ref.-Preis",
+   "kind": "suspicious",
+   "found_at": "2026-11-29T18:01:27+00:00"
+  },
+  {
    "key": "kleinanzeigen:3586164189",
    "source": "kleinanzeigen",
    "title": "SAPPHIRE NITRO+ Radeon RX 7900 XTX Vapor-X – 24 GB GDDR6",
