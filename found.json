@@ -1,6 +1,21 @@
 {
  "found": [
   {
+   "key": "kleinanzeigen:3586358405",
+   "source": "kleinanzeigen",
+   "title": "Asus Prime rx 9070 oc 16GB",
+   "price": 700.0,
+   "price_negotiable": false,
+   "url": "https://www.kleinanzeigen.de/s-anzeige/asus-prime-rx-9070-oc-16gb/3586358405-225-16235",
+   "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/2c/2c014eca-5065-4916-b799-6dfba7558fec?rule=$_59.AUTO",
+   "location": "52525 Heinsberg",
+   "watch": "RX 9070",
+   "score": 47,
+   "reasons": "KI ✓ Das Angebot ist eine passende Grafikkarte zum Verkauf.; Account neu (seit 21.11.2026); privat; Versand möglich; Preis 82% vom Ref.-Preis",
+   "kind": "suspicious",
+   "found_at": "2026-11-29T20:46:34+00:00"
+  },
+  {
    "key": "kleinanzeigen:3586225602",
    "source": "kleinanzeigen",
    "title": "ASUS TUF Gaming Radeon RX 9070 XT OC – 16 GB GDDR6 inkl. Rechnung",
