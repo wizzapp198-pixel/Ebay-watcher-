@@ -1,6 +1,21 @@
 {
  "found": [
   {
+   "key": "kleinanzeigen:3585982912",
+   "source": "kleinanzeigen",
+   "title": "ASUS ROG Strix GeForce RTX 5070 Ti OC 16GB GDDR7",
+   "price": 530.0,
+   "price_negotiable": false,
+   "url": "https://www.kleinanzeigen.de/s-anzeige/asus-rog-strix-geforce-rtx-5070-ti-oc-16gb-gddr7/3585982912-225-21596",
+   "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/5f/5f42605e-184f-463c-8c76-ae5390472178?rule=$_59.AUTO",
+   "location": "17449 Karlshagen",
+   "watch": "RTX 5070 Ti",
+   "score": 32,
+   "reasons": "KI ✓ Die gesuchte Grafikkarte wird zum Verkauf angeboten.; 🚩 PayPal Freunde, Anzahlung; aktiv seit 15.10.2017; TOP Zufriedenheit, Freundlich, Zuverlässig; privat; Versand möglich; ⚠ Preis nur 46% vom Ref.-Preis",
+   "kind": "suspicious",
+   "found_at": "2026-11-29T15:31:24+00:00"
+  },
+  {
    "key": "kleinanzeigen:3585923646",
    "source": "kleinanzeigen",
    "title": "PowerColor AMD Radeon RX 9070 XT Hellhound OC 16GB Grafikkarte",
