@@ -1,6 +1,21 @@
 {
  "found": [
   {
+   "key": "kleinanzeigen:3585269847",
+   "source": "kleinanzeigen",
+   "title": "Gigabyte GeForce RTX 5070 Ti 16GB Windforce SSF Grafikkarte",
+   "price": 450.0,
+   "price_negotiable": false,
+   "url": "https://www.kleinanzeigen.de/s-anzeige/gigabyte-geforce-rtx-5070-ti-16gb-windforce-ssf-grafikkarte/3585269847-225-639",
+   "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/45/456b1ab2-d118-4829-baf9-1a1354d806e3?rule=$_59.AUTO",
+   "location": "25946 Wittdün auf Amrum",
+   "watch": "RTX 5070 Ti",
+   "score": 32,
+   "reasons": "KI ✓ Es ist die gesuchte Grafikkarte als Verkaufsangebot.; 🚩 PayPal Freunde; aktiv seit 29.01.2015; TOP Zufriedenheit, Sehr freundlich, Zuverlässig; privat; Versand möglich; ⚠ Preis nur 39% vom Ref.-Preis",
+   "kind": "suspicious",
+   "found_at": "2026-11-29T07:46:10+00:00"
+  },
+  {
    "key": "kleinanzeigen:3585258984",
    "source": "kleinanzeigen",
    "title": "Gigabyte AORUS GeForce RTX 5070 Ti 16Gb Master Gaming",
