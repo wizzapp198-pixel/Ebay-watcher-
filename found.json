@@ -1,6 +1,21 @@
 {
  "found": [
   {
+   "key": "kleinanzeigen:3585424134",
+   "source": "kleinanzeigen",
+   "title": "Amd Radeon RX 9070 XT Sapphire Nitro+",
+   "price": 350.0,
+   "price_negotiable": false,
+   "url": "https://www.kleinanzeigen.de/s-anzeige/amd-radeon-rx-9070-xt-sapphire-nitro-/3585424134-225-19795",
+   "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/11/11559b06-8fb1-4d14-b4df-192147b8e7b0?rule=$_59.AUTO",
+   "location": "25923 Süderlügum",
+   "watch": "RX 9070 XT",
+   "score": 32,
+   "reasons": "KI ✓ Es ist die gesuchte Grafikkarte als Verkaufsangebot.; 🚩 PayPal Freunde; aktiv seit 01.04.2014; TOP Zufriedenheit, Sehr freundlich, Zuverlässig; privat; Versand möglich; ⚠ Preis nur 39% vom Ref.-Preis",
+   "kind": "suspicious",
+   "found_at": "2026-11-29T10:15:46+00:00"
+  },
+  {
    "key": "kleinanzeigen:3585383374",
    "source": "kleinanzeigen",
    "title": "GIGABYTE GeForce RTX 4070 Ti SUPER WINDFORCE OC 16 GB",
