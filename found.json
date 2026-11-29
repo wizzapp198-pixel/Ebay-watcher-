@@ -1,6 +1,21 @@
 {
  "found": [
   {
+   "key": "kleinanzeigen:3585839285",
+   "source": "kleinanzeigen",
+   "title": "Asus  -  GeForce RTX 4080 - SUPER Noctua OC Edition",
+   "price": 350.0,
+   "price_negotiable": false,
+   "url": "https://www.kleinanzeigen.de/s-anzeige/asus-geforce-rtx-4080-super-noctua-oc-edition/3585839285-225-4833",
+   "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/f5/f5fd21b2-0285-46a2-869f-8d6c6bb7a771?rule=$_59.AUTO",
+   "location": "35037 Marburg",
+   "watch": "RTX 4080 / 4080 Super",
+   "score": 7,
+   "reasons": "KI ✓ Gesuchte Grafikkarte wird zum Kauf angeboten.; Account neu (seit 29.11.2026); privat; Versand möglich; ⚠ Preis nur 33% vom Ref.-Preis",
+   "kind": "suspicious",
+   "found_at": "2026-11-29T14:01:51+00:00"
+  },
+  {
    "key": "kleinanzeigen:3585604290",
    "source": "kleinanzeigen",
    "title": "Gigabyte AORUS GeForce RTX 5070 Ti 16Gb Master Gaming",
