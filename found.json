@@ -1,6 +1,21 @@
 {
  "found": [
   {
+   "key": "kleinanzeigen:3585383374",
+   "source": "kleinanzeigen",
+   "title": "GIGABYTE GeForce RTX 4070 Ti SUPER WINDFORCE OC 16 GB",
+   "price": 450.0,
+   "price_negotiable": false,
+   "url": "https://www.kleinanzeigen.de/s-anzeige/gigabyte-geforce-rtx-4070-ti-super-windforce-oc-16-gb/3585383374-225-21596",
+   "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/0d/0de288f2-ed0f-4379-9584-aaf11d6b8b8e?rule=$_59.AUTO",
+   "location": "17449 Karlshagen",
+   "watch": "RTX 4070 Ti Super",
+   "score": 37,
+   "reasons": "KI ✓ Das Angebot ist eine passende Grafikkarte.; 🚩 PayPal Freunde, Anzahlung; aktiv seit 12.03.2020; privat; Versand möglich; Preis 56% vom Ref.-Preis (auffällig)",
+   "kind": "suspicious",
+   "found_at": "2026-11-29T09:46:36+00:00"
+  },
+  {
    "key": "kleinanzeigen:3585320133",
    "source": "kleinanzeigen",
    "title": "Rx 9070xt Saphire Nitro+",
