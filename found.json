@@ -1,6 +1,36 @@
 {
  "found": [
   {
+   "key": "kleinanzeigen:3586215099",
+   "source": "kleinanzeigen",
+   "title": "PowerColor Radeon RX 9070 XT Red Devil Limited Edition – 16 GB",
+   "price": 510.0,
+   "price_negotiable": false,
+   "url": "https://www.kleinanzeigen.de/s-anzeige/powercolor-radeon-rx-9070-xt-red-devil-limited-edition-16-gb/3586215099-225-22088",
+   "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/46/46a3c90b-b28a-4e43-9c63-2342ce949e84?rule=$_59.AUTO",
+   "location": "06502 Neinstedt",
+   "watch": "RX 9070 XT",
+   "score": 57,
+   "reasons": "KI ✓ Es wird genau die gesuchte Grafikkarte als Neugerät angeboten.; privat; Versand möglich; Preis 57% vom Ref.-Preis (auffällig)",
+   "kind": "suspicious",
+   "found_at": "2026-11-29T18:15:49+00:00"
+  },
+  {
+   "key": "kleinanzeigen:3586216568",
+   "source": "kleinanzeigen",
+   "title": "Gigabyte Radeon RX 9070 XT GAMING OC 16GB – Top Zustand – Top 3DM",
+   "price": 439.0,
+   "price_negotiable": false,
+   "url": "https://www.kleinanzeigen.de/s-anzeige/gigabyte-radeon-rx-9070-xt-gaming-oc-16gb-top-zustand-top-3dm/3586216568-225-3144",
+   "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/aa/aa7eb3b5-afe0-4df1-92f6-78934bfc44f3?rule=$_59.AUTO",
+   "location": "31162 Bad Salzdetfurth",
+   "watch": "RX 9070 XT",
+   "score": 32,
+   "reasons": "KI ✓ Die gesuchte Grafikkarte wird direkt und einzeln zum Verkauf angeboten.; 🚩 PayPal Freunde; aktiv seit 08.09.2013; TOP Zufriedenheit, Freundlich, Zuverlässig; privat; 2 Anzeigen online; Versand möglich; ⚠ Preis nur 49% vom Ref.-Preis",
+   "kind": "suspicious",
+   "found_at": "2026-11-29T18:15:49+00:00"
+  },
+  {
    "key": "kleinanzeigen:3586185689",
    "source": "kleinanzeigen",
    "title": "Gigabyte GeForce RTX 5070 Ti 16GB Windforce SSF Grafikkarte",
