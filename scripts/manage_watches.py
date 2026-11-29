@@ -193,14 +193,23 @@ def handle(title: str, body: str) -> str:
     sec = parse_sections(body)
     watches = load()
     if title.strip().startswith("[Löschen]"):
-        name = val(sec.get("name"))
-        if not name:
+        raw = val(sec.get("name"))
+        if not raw:
             raise InputError("Name fehlt.")
-        rest = [w for w in watches if w["name"].lower() != name.lower()]
-        if len(rest) == len(watches):
-            raise InputError(f"Kein Suchauftrag „{name}“ gefunden. Namen stehen in WATCHES.md.")
+        # mehrere Namen möglich: eine Zeile pro Auftrag (Mehrfachauswahl in den Apps)
+        names = [n.strip().lstrip("-• ").strip() for n in raw.splitlines() if n.strip()]
+        wanted = {n.lower() for n in names}
+        rest = [w for w in watches if w["name"].lower() not in wanted]
+        gone = [w["name"] for w in watches if w["name"].lower() in wanted]
+        if not gone:
+            raise InputError(f"Kein Suchauftrag „{', '.join(names)}“ gefunden. Namen stehen in WATCHES.md.")
         save(rest)
-        return f"🗑️ Suchauftrag **{name}** gelöscht. Noch {len(rest)} aktiv/gespeichert."
+        missing = [n for n in names if n.lower() not in {g.lower() for g in gone}]
+        msg = (f"🗑️ Suchauftrag **{gone[0]}** gelöscht." if len(gone) == 1
+               else f"🗑️ {len(gone)} Suchaufträge gelöscht: " + ", ".join(f"**{g}**" for g in gone) + ".")
+        if missing:
+            msg += " Nicht gefunden: " + ", ".join(missing) + "."
+        return msg + f" Noch {len(rest)} gespeichert."
     w = form_to_watch(sec)
     for i, old in enumerate(watches):
         if old["name"].lower() == w["name"].lower():

@@ -138,6 +138,16 @@ a.row { color: var(--text); }
 .round.keep { color: #1f9d55; } .round.del { color: #d93025; } .round.small { width: 48px; height: 48px; font-size: 20px; color: var(--muted); }
 .round:disabled { opacity: .35; }
 .hint { text-align: center; font-size: 13px; color: var(--muted); }
+h1 .btn.plain { font-size: 17px; padding: 8px 6px; }
+#w-title.sel { font-size: 22px; }
+.wrow { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.selc { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--muted); flex: none; display: flex;
+  align-items: center; justify-content: center; color: #fff; font-size: 14px; font-weight: 800; transition: .15s; opacity: .7; }
+.selc.on { background: var(--accent); border-color: var(--accent); opacity: 1; }
+.selbar { position: fixed; left: 0; right: 0; bottom: calc(62px + env(safe-area-inset-bottom)); padding: 10px 16px; z-index: 6;
+  background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.selbar .btn { max-width: 608px; margin: 0 auto; display: block; }
+.selbar .btn:disabled { opacity: .4; }
 .logo { width: 56px; height: 56px; border-radius: 13px; display: block; margin: 20px 4px 4px; }
 </style>
 </head>
@@ -180,8 +190,11 @@ a.row { color: var(--text); }
 
 <!-- Aufträge -->
 <main id="tab-watches" class="tab hidden">
-  <h1>Suchaufträge <button class="icon-btn" id="add" aria-label="Neuer Suchauftrag">+</button></h1>
+  <h1><span id="w-title">Suchaufträge</span>
+    <span><button class="btn plain hidden" id="sel-all">Alle</button><button class="btn plain hidden" id="sel-done" style="font-weight:700">Fertig</button>
+    <button class="icon-btn" id="add" aria-label="Neuer Suchauftrag">+</button></span></h1>
   <div id="watch-list"></div>
+  <div id="sel-bar" class="selbar hidden"><button class="btn" id="sel-delete" style="background:var(--danger)">Löschen</button></div>
 </main>
 
 <!-- Status -->
@@ -285,7 +298,7 @@ a.row { color: var(--text); }
 
 <script>
 "use strict";
-const APP_VERSION = "202611261345";
+const APP_VERSION = "202611292054";
 // Neue Version auf dem Server? Dann automatisch neu laden (iOS hält Home-Bildschirm-Apps sonst lange im Cache).
 async function checkUpdate() {
   try {
@@ -536,26 +549,78 @@ async function submit(title, body, busyText, silent = false) {
 }
 
 // ---- Rendering ------------------------------------------------------------
+S.sel = null;   // null = normaler Modus, sonst Set der ausgewählten Namen
+function setSelectMode(on, firstName) {
+  S.sel = on ? new Set(firstName ? [firstName] : []) : null;
+  if (on && navigator.vibrate) { try { navigator.vibrate(15); } catch {} }
+  renderWatches();
+}
 function renderWatches() {
-  const el = $("watch-list");
+  const el = $("watch-list"), sel = S.sel;
+  $("add").classList.toggle("hidden", !!sel);
+  $("sel-all").classList.toggle("hidden", !sel);
+  $("sel-done").classList.toggle("hidden", !sel);
+  $("sel-bar").classList.toggle("hidden", !sel);
+  $("w-title").textContent = sel ? (sel.size ? `${sel.size} ausgewählt` : "Auswählen") : "Suchaufträge";
+  $("w-title").classList.toggle("sel", !!sel);
   if (!S.watches.length) {
+    if (sel) S.sel = null;
     el.innerHTML = `<div class="empty"><div class="big">🔭</div><h3>Noch keine Suchaufträge</h3>
       <p>Lege deinen ersten Auftrag an. Beim ersten Lauf werden vorhandene Angebote nur gemerkt, danach meldet der Watcher nur neue.</p>
       <button class="btn" style="width:auto" onclick="openEditor(null)">＋ Suchauftrag anlegen</button></div>`;
     return;
   }
+  if (sel) {
+    const all = sel.size === S.watches.length;
+    $("sel-all").textContent = all ? "Keine" : "Alle";
+    $("sel-delete").disabled = !sel.size;
+    $("sel-delete").textContent = !sel.size ? "Löschen" : all ? `Alle löschen (${sel.size})` : `Löschen (${sel.size})`;
+  }
   el.innerHTML = `<div class="group">${S.watches.map((w, i) => {
     const active = w.active !== false;
     const price = w.min_price != null && w.max_price != null ? `${euro(w.min_price)} – ${euro(w.max_price)}`
       : w.min_price != null ? `ab ${euro(w.min_price)}` : w.max_price != null ? `bis ${euro(w.max_price)}` : "jeder Preis";
-    return `<div class="row tap chev" data-i="${i}"><span class="dot ${active ? "" : "off"}"></span>
+    const lead = sel ? `<span class="selc ${sel.has(w.name) ? "on" : ""}">${sel.has(w.name) ? "✓" : ""}</span>`
+                     : `<span class="dot ${active ? "" : "off"}"></span>`;
+    return `<div class="row tap wrow ${sel ? "" : "chev"}" data-i="${i}">${lead}
       <div class="grow"><div class="title">${esc(w.name)} ${active ? "" : '<span class="chip paused">pausiert</span>'}</div>
       <div class="sub">${esc(w.query)}</div>
       <div class="chips">${w.sources.map((s) => `<span class="chip ${s}">${s === "ebay" ? "eBay" : "Kleinanzeigen"}</span>`).join("")}
       <span class="small">${price}</span></div></div></div>`;
-  }).join("")}</div><p class="foot">Antippen zum Bearbeiten, Pausieren oder Löschen.</p>`;
-  el.querySelectorAll("[data-i]").forEach((r) => r.onclick = () => openEditor(S.watches[+r.dataset.i]));
+  }).join("")}</div><p class="foot">${sel ? "Antippen zum Auswählen." : "Antippen zum Bearbeiten · lange drücken zum Auswählen mehrerer Aufträge."}</p>
+  ${sel ? '<div style="height:80px"></div>' : ""}`;
+  el.querySelectorAll("[data-i]").forEach((r) => {
+    const w = S.watches[+r.dataset.i];
+    let timer = null, long = false, x0 = 0, y0 = 0;
+    r.addEventListener("pointerdown", (e) => {
+      long = false; x0 = e.clientX; y0 = e.clientY;
+      if (!S.sel) timer = setTimeout(() => { long = true; setSelectMode(true, w.name); }, 450);
+    });
+    r.addEventListener("pointermove", (e) => { if (Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 10) clearTimeout(timer); });
+    ["pointerup", "pointercancel", "pointerleave"].forEach((ev) => r.addEventListener(ev, () => clearTimeout(timer)));
+    r.addEventListener("contextmenu", (e) => e.preventDefault());
+    r.onclick = () => {
+      if (long) { long = false; return; }
+      if (S.sel) { S.sel.has(w.name) ? S.sel.delete(w.name) : S.sel.add(w.name); renderWatches(); }
+      else openEditor(w);
+    };
+  });
 }
+$("sel-done").onclick = () => setSelectMode(false);
+$("sel-all").onclick = () => {
+  if (!S.sel) return;
+  S.sel = S.sel.size === S.watches.length ? new Set() : new Set(S.watches.map((w) => w.name));
+  renderWatches();
+};
+$("sel-delete").onclick = async () => {
+  const names = [...(S.sel || [])]; if (!names.length) return;
+  const all = names.length === S.watches.length;
+  if (!(await confirmBox(all ? "Alle Suchaufträge löschen?" : `${names.length} Suchauftrag${names.length > 1 ? "e" : ""} löschen?`,
+    names.join(", ")))) return;
+  const ok = await submit(`[Löschen] ${names.length === 1 ? names[0] : names.length + " Aufträge"}`,
+    `### Name des Suchauftrags\n\n${names.join("\n")}\n`, names.length > 1 ? `${names.length} Aufträge werden gelöscht …` : "Wird gelöscht …");
+  if (ok) { S.watches = S.watches.filter((w) => !names.includes(w.name)); setSelectMode(false); reloadSoon(); }
+};
 function badge(run) {
   if (run.status !== "completed") return `<span class="badge run">● läuft</span>`;
   return { success: `<span class="badge ok">✓ OK</span>`, failure: `<span class="badge fail">✕ Fehler</span>` }[run.conclusion]
@@ -653,6 +718,7 @@ $("test-push").onclick = () => dispatch(true);
 
 // ---- Navigation & Einrichtung --------------------------------------------
 function showTab(name) {
+  if (S.sel && name !== "watches") { S.sel = null; renderWatches(); }
   document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("hidden", t.id !== "tab-" + name));
   document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === name));
   if (name === "found") refreshFound();

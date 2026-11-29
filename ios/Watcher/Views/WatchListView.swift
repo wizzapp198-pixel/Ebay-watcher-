@@ -4,11 +4,18 @@ struct WatchListView: View {
     @EnvironmentObject var state: AppState
     @State private var editing: EditTarget?
     @State private var confirmDelete: Watch?
+    // Mehrfachauswahl (lange drücken)
+    @State private var editMode: EditMode = .inactive
+    @State private var selection = Set<String>()
+    @State private var confirmBulk = false
 
     struct EditTarget: Identifiable {
         let id = UUID()
         let watch: Watch?
     }
+
+    private var selecting: Bool { editMode == .active }
+    private var allSelected: Bool { !state.watches.isEmpty && selection.count == state.watches.count }
 
     var body: some View {
         NavigationStack {
@@ -16,35 +23,78 @@ struct WatchListView: View {
                 if state.watches.isEmpty && !state.loading {
                     EmptyState { editing = EditTarget(watch: nil) }
                 } else {
-                    List {
+                    List(selection: $selection) {
                         ForEach(state.watches) { w in
-                            Button { editing = EditTarget(watch: w) } label: { WatchRow(watch: w) }
-                                .buttonStyle(.plain)
+                            WatchRow(watch: w)
+                                .tag(w.id)
+                                .contentShape(Rectangle())
+                                .onTapGesture {
+                                    if selecting { toggle(w) } else { editing = EditTarget(watch: w) }
+                                }
+                                .onLongPressGesture(minimumDuration: 0.45) {
+                                    guard !selecting else { return }
+                                    UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                                    selection = [w.id]
+                                    withAnimation { editMode = .active }
+                                }
                                 .swipeActions(edge: .trailing) {
-                                    Button(role: .destructive) { confirmDelete = w } label: {
-                                        Label("Löschen", systemImage: "trash")
+                                    if !selecting {
+                                        Button(role: .destructive) { confirmDelete = w } label: {
+                                            Label("Löschen", systemImage: "trash")
+                                        }
+                                        Button { Task { await state.toggleActive(w) } } label: {
+                                            Label(w.isActive ? "Pause" : "Start",
+                                                  systemImage: w.isActive ? "pause.fill" : "play.fill")
+                                        }
+                                        .tint(w.isActive ? .orange : .green)
                                     }
-                                    Button { Task { await state.toggleActive(w) } } label: {
-                                        Label(w.isActive ? "Pause" : "Start",
-                                              systemImage: w.isActive ? "pause.fill" : "play.fill")
-                                    }
-                                    .tint(w.isActive ? .orange : .green)
                                 }
                         }
                     }
                     .listStyle(.insetGrouped)
+                    .environment(\.editMode, $editMode)
                 }
             }
-            .refreshable { await state.refresh() }
-            .navigationTitle("Suchaufträge")
+            .refreshable { if !selecting { await state.refresh() } }
+            .navigationTitle(selecting ? (selection.isEmpty ? "Auswählen" : "\(selection.count) ausgewählt") : "Suchaufträge")
+            .navigationBarTitleDisplayMode(selecting ? .inline : .large)
             .toolbar {
-                ToolbarItem(placement: .primaryAction) {
-                    Button { editing = EditTarget(watch: nil) } label: {
-                        Image(systemName: "plus.circle.fill").font(.title3)
+                if selecting {
+                    ToolbarItem(placement: .navigationBarLeading) {
+                        Button(allSelected ? "Keine" : "Alle") {
+                            selection = allSelected ? [] : Set(state.watches.map(\.id))
+                        }
+                    }
+                    ToolbarItem(placement: .primaryAction) {
+                        Button("Fertig") { endSelection() }.bold()
+                    }
+                } else {
+                    ToolbarItem(placement: .primaryAction) {
+                        Button { editing = EditTarget(watch: nil) } label: {
+                            Image(systemName: "plus.circle.fill").font(.title3)
+                        }
+                    }
+                    ToolbarItem(placement: .navigationBarLeading) {
+                        if state.loading { ProgressView() }
                     }
                 }
-                ToolbarItem(placement: .navigationBarLeading) {
-                    if state.loading { ProgressView() }
+            }
+            .safeAreaInset(edge: .bottom) {
+                if selecting {
+                    Button(role: .destructive) { confirmBulk = true } label: {
+                        Text(selection.isEmpty ? "Löschen"
+                             : allSelected ? "Alle löschen (\(selection.count))" : "Löschen (\(selection.count))")
+                            .bold()
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 14)
+                            .foregroundStyle(.white)
+                            .background(RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                .fill(selection.isEmpty ? Color.red.opacity(0.4) : Color.red))
+                    }
+                    .disabled(selection.isEmpty)
+                    .padding(.horizontal)
+                    .padding(.vertical, 8)
+                    .background(.ultraThinMaterial)
                 }
             }
             .sheet(item: $editing) { target in
@@ -60,7 +110,27 @@ struct WatchListView: View {
             } message: {
                 Text(confirmDelete?.name ?? "")
             }
+            .confirmationDialog(allSelected ? "Alle Suchaufträge löschen?" : "\(selection.count) Suchaufträge löschen?",
+                                isPresented: $confirmBulk, titleVisibility: .visible) {
+                Button(allSelected ? "Alle löschen" : "Löschen", role: .destructive) {
+                    let names = state.watches.filter { selection.contains($0.id) }.map(\.name)
+                    Task {
+                        if await state.deleteMany(names) { endSelection() }
+                    }
+                }
+            } message: {
+                Text(state.watches.filter { selection.contains($0.id) }.map(\.name).joined(separator: ", "))
+            }
         }
+    }
+
+    private func toggle(_ w: Watch) {
+        if selection.contains(w.id) { selection.remove(w.id) } else { selection.insert(w.id) }
+    }
+
+    private func endSelection() {
+        withAnimation { editMode = .inactive }
+        selection = []
     }
 }
 
@@ -90,10 +160,8 @@ struct WatchRow: View {
                 }
             }
             Spacer()
-            Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
         }
         .padding(.vertical, 4)
-        .contentShape(Rectangle())
     }
 }
 

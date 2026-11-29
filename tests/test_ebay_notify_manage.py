@@ -190,3 +190,12 @@ def test_form_invalid(manage):
         manage.handle("[Suchauftrag]", FORM.replace("06773", "abc"))
     with pytest.raises(manage.InputError):
         manage.handle("[Löschen] y", "### Name des Suchauftrags\n\ngibtsnicht\n")
+
+
+def test_delete_multiple(manage):
+    for n in ("A", "B", "C"):
+        manage.handle("[Suchauftrag] x", FORM.replace("iPhone 13\n\n### Suchbegriff", f"{n}\n\n### Suchbegriff"))
+    assert [w["name"] for w in manage.load()] == ["A", "B", "C"]
+    out = manage.handle("[Löschen] 2 Aufträge", "### Name des Suchauftrags\n\nA\nc\nZZZ\n")
+    assert "2 Suchaufträge gelöscht" in out and "Nicht gefunden: ZZZ" in out
+    assert [w["name"] for w in manage.load()] == ["B"]

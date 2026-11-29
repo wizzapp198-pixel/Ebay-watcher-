@@ -184,6 +184,21 @@ final class AppState: ObservableObject {
         return ok
     }
 
+    /// Mehrere Aufträge in einem Durchgang löschen (Mehrfachauswahl).
+    func deleteMany(_ names: [String]) async -> Bool {
+        guard !names.isEmpty else { return false }
+        let title = names.count == 1 ? "[Löschen] \(names[0])" : "[Löschen] \(names.count) Aufträge"
+        let ok = await submit(title: title,
+                              body: "### Name des Suchauftrags\n\n" + names.joined(separator: "\n") + "\n",
+                              busy: names.count == 1 ? "Wird gelöscht …" : "\(names.count) Aufträge werden gelöscht …")
+        if ok {
+            let set = Set(names.map { $0.lowercased() })
+            watches.removeAll { set.contains($0.id) }
+            await reloadWatchesSoon()
+        }
+        return ok
+    }
+
     func toggleActive(_ watch: Watch) async {
         var d = WatchDraft(watch)
         d.active.toggle()
