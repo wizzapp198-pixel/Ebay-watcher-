@@ -1,6 +1,51 @@
 {
  "found": [
   {
+   "key": "kleinanzeigen:3586114277",
+   "source": "kleinanzeigen",
+   "title": "Gigabyte GeForce RTX 5070 Ti 16GB Windforce SSF Grafikkarte",
+   "price": 450.0,
+   "price_negotiable": false,
+   "url": "https://www.kleinanzeigen.de/s-anzeige/gigabyte-geforce-rtx-5070-ti-16gb-windforce-ssf-grafikkarte/3586114277-225-639",
+   "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/54/542c55da-dcde-452a-8eaa-a48abada42aa?rule=$_59.AUTO",
+   "location": "25946 Wittdün auf Amrum",
+   "watch": "RTX 5070 Ti",
+   "score": 17,
+   "reasons": "KI ✓ Es handelt sich um das gesuchte Grafikkartenmodell.; 🚩 PayPal Freunde; TOP Zufriedenheit, Sehr freundlich; privat; Versand möglich; ⚠ Preis nur 39% vom Ref.-Preis",
+   "kind": "suspicious",
+   "found_at": "2026-11-29T17:01:40+00:00"
+  },
+  {
+   "key": "kleinanzeigen:3586117642",
+   "source": "kleinanzeigen",
+   "title": "Gigabyte AORUS GeForce RTX 5070 Ti 16Gb Master Gaming",
+   "price": 450.0,
+   "price_negotiable": false,
+   "url": "https://www.kleinanzeigen.de/s-anzeige/gigabyte-aorus-geforce-rtx-5070-ti-16gb-master-gaming/3586117642-225-639",
+   "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/65/657477c8-0440-45b2-8145-e95d96bd412e?rule=$_59.AUTO",
+   "location": "25946 Wittdün auf Amrum",
+   "watch": "RTX 5070 Ti",
+   "score": 12,
+   "reasons": "KI ✓ Das angebotene Produkt ist die gesuchte Grafikkarte.; 🚩 PayPal Freunde; TOP Zufriedenheit; privat; Versand möglich; ⚠ Preis nur 39% vom Ref.-Preis",
+   "kind": "suspicious",
+   "found_at": "2026-11-29T17:01:40+00:00"
+  },
+  {
+   "key": "kleinanzeigen:3586129500",
+   "source": "kleinanzeigen",
+   "title": "ASUS TUF Gaming GeForce RTX 5070 Ti OC – 16 GB inkl. OVP",
+   "price": 570.0,
+   "price_negotiable": false,
+   "url": "https://www.kleinanzeigen.de/s-anzeige/asus-tuf-gaming-geforce-rtx-5070-ti-oc-16-gb-inkl-ovp/3586129500-225-22088",
+   "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/fc/fce1f97f-c35d-4687-9cdc-2fddb6f7eecb?rule=$_59.AUTO",
+   "location": "06502 Neinstedt",
+   "watch": "RTX 5070 Ti",
+   "score": 7,
+   "reasons": "KI ✓ Die gesuchte Grafikkarte wird zum Verkauf angeboten.; Account neu (seit 29.11.2026); privat; Versand möglich; ⚠ Preis nur 50% vom Ref.-Preis",
+   "kind": "suspicious",
+   "found_at": "2026-11-29T17:01:40+00:00"
+  },
+  {
    "key": "kleinanzeigen:3585982912",
    "source": "kleinanzeigen",
    "title": "ASUS ROG Strix GeForce RTX 5070 Ti OC 16GB GDDR7",
