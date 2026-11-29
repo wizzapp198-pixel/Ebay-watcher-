@@ -1,6 +1,21 @@
 {
  "found": [
   {
+   "key": "kleinanzeigen:3585579637",
+   "source": "kleinanzeigen",
+   "title": "ASUS ProArt GeForce RTX 4070 Ti SUPER 16GB - Grafikkarte",
+   "price": 470.0,
+   "price_negotiable": false,
+   "url": "https://www.kleinanzeigen.de/s-anzeige/asus-proart-geforce-rtx-4070-ti-super-16gb-grafikkarte/3585579637-225-7020",
+   "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/eb/eb7c3485-8bbf-4488-9a84-44ab644bcbbc?rule=$_59.AUTO",
+   "location": "95695 Mähring",
+   "watch": "RTX 4070 Ti Super",
+   "score": 57,
+   "reasons": "KI ✓ Die gesuchte Grafikkarte wird zum Verkauf angeboten.; 🚩 PayPal Freunde, Krypto; aktiv seit 23.09.2012; TOP Zufriedenheit, Freundlich, Zuverlässig; privat; Versand möglich; Preis 59% vom Ref.-Preis (auffällig)",
+   "kind": "suspicious",
+   "found_at": "2026-11-29T11:45:10+00:00"
+  },
+  {
    "key": "kleinanzeigen:3585565257",
    "source": "kleinanzeigen",
    "title": "ASRock RX 9070 XT Steel Legend 16 GB Weiß",
