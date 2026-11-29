@@ -1,6 +1,21 @@
 {
  "found": [
   {
+   "key": "kleinanzeigen:3586369562",
+   "source": "kleinanzeigen",
+   "title": "MSI GeForce RTX 5070 Ti Gaming Trio White OC Edition",
+   "price": 515.0,
+   "price_negotiable": false,
+   "url": "https://www.kleinanzeigen.de/s-anzeige/msi-geforce-rtx-5070-ti-gaming-trio-white-oc-edition/3586369562-225-5529",
+   "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/98/986a6c1b-67b8-48c5-baea-c35dec5397d6?rule=$_59.AUTO",
+   "location": "87561 Oberstdorf",
+   "watch": "RTX 5070 Ti",
+   "score": 10,
+   "reasons": "KI ✓ Die gesuchte Grafikkarte wird einzeln und zum Verkauf angeboten.; 🚩 PayPal Freunde; aktiv seit 24.11.2025; Zuverlässig; privat; 2 Anzeigen online; Versand möglich; ⚠ Preis nur 45% vom Ref.-Preis",
+   "kind": "suspicious",
+   "found_at": "2026-11-29T21:01:29+00:00"
+  },
+  {
    "key": "kleinanzeigen:3586358405",
    "source": "kleinanzeigen",
    "title": "Asus Prime rx 9070 oc 16GB",
